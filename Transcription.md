@@ -1,14 +1,14 @@
 Corflow uses a model that, by legacy, is called 'Transcription', contained in 'Transcription.py'. That file contains five classes:
 
-* [Conteneur](https://github.com/DoReCo/corflow/wiki/Conteneur)
+* [Conteneur](https://github.com/DoReCo/corflow/wiki/Conteneur) [wip]
 
-* [Corpus](https://github.com/DoReCo/corflow/wiki/Corpus)
+* [Corpus](https://github.com/DoReCo/corflow/wiki/Corpus) [wip]
 
-* [Transcription](https://github.com/DoReCo/corflow/wiki/Transcription)
+* [Transcription](https://github.com/DoReCo/corflow/wiki/Transcription) [wip]
 
-* [Tier](https://github.com/DoReCo/corflow/wiki/Tier)
+* [Tier](https://github.com/DoReCo/corflow/wiki/Tier) [wip]
 
-* [Segment](https://github.com/DoReCo/corflow/wiki/Segment)
+* [Segment](https://github.com/DoReCo/corflow/wiki/Segment) [wip]
 
 We'll talk here more generally about how the information is structured (Section 1), then focus on the data (Section 2) and the metadata (Section 3) with a discussion on the limits of that model (Section 4).
 
