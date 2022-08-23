@@ -6,6 +6,7 @@ Corflow follows the same Swiss-army knife logic of [Pepper](https://corpus-tools
 * [Import](https://github.com/DoReCo/corflow/wiki/import)
 * [Operation](https://github.com/DoReCo/corflow/wiki/operation)
 * [Export](https://github.com/DoReCo/corflow/wiki/export)
+
 The two differences with Pepper are the language (Pepper is in Java) and the data model, with Pepper's [Salt](https://corpus-tools.org/salt/) model being universal while Corflow's [Transcription](https://github.com/DoReCo/corflow/wiki/conteneur) is more restricted. (Also, the available imports/exports diverge.)
 
 Corflow is targeted at linguists with basic programming skills. The objective is for them to not only be able to easily use this package but also access, understand and edit the source code according to their own needs. Corflow should be seen as a base toolbox to build with, not a solution keys-in-hands: the latter is suicidal in the jungle of corpus linguistics.
