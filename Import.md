@@ -4,7 +4,7 @@ The available imports are (08.23.2022):
 
 * [fromElan](https://github.com/DoReCo/corflow/wiki/fromElan)
 
-* [fromPangloss](https://github.com/DoReCo/corflow/wiki/fromPangloss))
+* [fromPangloss](https://github.com/DoReCo/corflow/wiki/fromPangloss)
 
 An import script for Corflow is named 'fromX.py' where X is the format, generally name of the format's tool or source. 
 
