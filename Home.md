@@ -1,4 +1,4 @@
-Corflow is a Python package for oral corpus linguistics, aimed at file conversion / manipulation. 
+**Corflow** is a Python package for oral corpus linguistics, aimed at file conversion / manipulation. 
 
 It started around 2015 to anonymize and convert files for the [OFROM](www11.unine.ch) corpus (at Neuchatel, Switzerland). Initially in C++, it was reworked between 2016-9 in the ANR-DFG [SegCor](segcor.cnrs.fr) project (at Orleans, France) and translated in Python. This was version 1, named 'multitool'. Version 2 was developped around 2019 within the ANR-DFG [DoReCo](doreco.info) project (at Lyon, France). Version 3, renamed 'corflow', started around late 2021 and only became stable enough for release by mid-2022.
 
