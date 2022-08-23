@@ -1,10 +1,10 @@
 The available imports are (08.23.2022):
 
-* [fromPraat](https://github.com/DoReCo/corflow/wiki/fromPraat)
+* [fromPraat](https://github.com/DoReCo/corflow/wiki/fromPraat) [wip]
 
-* [fromElan](https://github.com/DoReCo/corflow/wiki/fromElan)
+* [fromElan](https://github.com/DoReCo/corflow/wiki/fromElan) [wip]
 
-* [fromPangloss](https://github.com/DoReCo/corflow/wiki/fromPangloss)
+* [fromPangloss](https://github.com/DoReCo/corflow/wiki/fromPangloss) [wip]
 
 An import script for Corflow is named 'fromX.py' where X is the format, generally name of the format's tool or source. 
 
@@ -12,7 +12,7 @@ Import scripts within the package are universal: what actual data is in the file
 
 [1. How to import](#ops)
 
-[2. Import script structure](#build)
+[2. Import script structure](#build) [wip]
 
 
 # 1. How to import <a name="ops"></a>
