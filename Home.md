@@ -4,8 +4,8 @@ It started around 2015 to anonymize and convert files for the [OFROM](www11.unin
 
 Corflow follows the same Swiss-army knife logic of [Pepper](https://corpus-tools.org/pepper/), with three parts:
 * [Import](https://github.com/DoReCo/corflow/wiki/Import)
-* [Operation](https://github.com/DoReCo/corflow/wiki/Operation)
-* [Export](https://github.com/DoReCo/corflow/wiki/Export)
+* [Operation](https://github.com/DoReCo/corflow/wiki/Operation) [wip]
+* [Export](https://github.com/DoReCo/corflow/wiki/Export) [wip]
 
 The two differences with Pepper are the language (Pepper is in Java) and the data model, with Pepper's [Salt](https://corpus-tools.org/salt/) model being universal while Corflow's [Transcription](https://github.com/DoReCo/corflow/wiki/Transcription) is more restricted. (Also, the available imports/exports diverge.)
 
