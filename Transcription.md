@@ -11,15 +11,12 @@ Corflow uses a model that, by legacy, is called 'Transcription', contained in 'T
 * [Segment](https://github.com/DoReCo/corflow/wiki/Segment)
 
 We'll talk here more generally about how the information is structured (Section 1), then focus on the data (Section 2) and the metadata (Section 3) with a discussion on the limits of that model (Section 4).
-
+```
 [1. Structure](#struct)
-
 [2. Data](#data)
-
 [3. Metadata](#meta)
-
 [4. Limits](#limit)
-
+```
 # 1. Structure <a name="struct"></a>
 
 Oral corpus linguistics requires time-aligned text: the transcription of recordings with each transcribed part matching a span of sound. This means that the minimal unit, called here a 'Segment', is a chain of characters (string) with two time codes (float). 
