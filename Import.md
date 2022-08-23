@@ -12,7 +12,7 @@ Import scripts within the package are universal: what actual data is in the file
 
 # 1. How to import
 
-While a user can import the [Transcription](https://github.com/DoReCo/corflow/wiki/conteneur) model directly, usually every work starts with imports:
+While a user can import the [Transcription](https://github.com/DoReCo/corflow/wiki/Transcription) model directly, usually every work starts with imports:
 ```
 from corflow import fromElan
 
