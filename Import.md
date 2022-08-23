@@ -25,7 +25,17 @@ from corflow.fromElan import fromElan as fE
 trans = fE(path,encoding="utf-8")
 print(fE.__doc__)
 ```
-One typical additional argument is 'encoding', in case the file to import has a different encoding. By default, Corflow assumes 'utf-8'. All arguments should be specified in the function's docstring. Likewise, the output should always be a Transcription instance. Only the path argument is mandatory, all others should have default values.
+One common additional argument is 'encoding', in case the file to import has a different encoding. By default, Corflow assumes 'utf-8'. All arguments should be specified in the function's docstring. Likewise, the output should always be a Transcription instance. Only the path argument is mandatory, all others should have default values.
+
+A default import function 'fromX' also exists. This function will try and guess the right import script based on the file's extension:
+```
+from corflow.Transcription import fromX
+
+path = "dir/file.ext"
+trans = fromX(path)
+trans = fromX(path,d_vals={'.ext':'fromElan'} if not trans else trans
+```
+That function is in 'corflow/Transcription.py' and can be used like any other import script, including with additional arguments. However, it has its own argument 'd_vals'. The function relies on a dictionary dict<str:str> with extensions (lowered) as keys and import script names as values. 'd_vals' lets the user edit that dictionary. This is particularly useful for '.xml' files. Keep in mind that the function relies purely on file extensions: don't use it to try and guess what a file's content is for you.
 
 # 2. Import script structure <a name="build"></a>
 
