@@ -43,4 +43,40 @@ That function is in 'corflow/Transcription.py' and can be used like any other im
 
 # 2. Import script structure <a name="build"></a>
 
-[wip]
+When creating an import script, its main function should always share the same name as the file: "fromX.py > fromX()".
+
+That main function should focus on distinguishing between a file or directory path: if it's a file, we process it and return the Transcription; if it's a directory, we iterate over its files (using the file extension to parse them) and return the corresponding list of Transcriptions. Therefore the actual function to generate Transcription instances is a different one, usually called 'loadX()'. Note that 'fromX()' will also unpack the arguments and send them to 'loadX()' accordingly. Therefore those arguments apply to all Transcriptions in case of a directory.
+
+The 'loadX()' function can either read a file line by line, as is done for Praat, or more usually rely on 'ETree.iterparse()' from the standard 'xml' library. Either way we try and use as little memory as possible in case of heavy files.
+```
+import xml.etree.cElementTree as ETree
+[...]
+def loadX(path,name=""):
+    trans = Transcription(name=name)
+    root = None; b_root = False
+    d_args = {}
+    for event, elem in ETree.iterparse(path, events=("start","end")):
+        if not b_root: # Find root for operation (cleaning)
+            root = elem; b_root = True
+        elif event == "end":
+            f = D_TAG.get(elem.tag)
+            if f:
+                f(trans,elem,d_args)
+                par = root.find(f".//{elem.tag}/..")
+                if par:
+                    par.remove(elem)
+    trans.setBounds()
+    trans.renameSegs()
+    return trans
+```
+We import ETree, then in 'loadX()' we initialize our Transcription 'trans' before iterating over each tag ('elem'). We'll need the tree's root to remove html tags we've already processed: this is handled by the boolean 'b_root' and 'root'. Otherwise we wait for relevant tags to end so we can process them ('elif event == "end":). A dictionary 'D_TAG' checks the tag's name ('elem.tag') as key and returns the corresponding function as value. All functions should share the same arguments, hence a 'd_args' dict' of arguments to be shared by all in this example. Once the tag is processed, we find its parent and tell it to remove that tag.
+
+Once the whole file has been processed, we make sure that the Transcription and all of its Tiers have correct time boundaries ('trans.setBounds()'): this does not affect the Segments themselves. We likewise rename all Segments (with a default "a"+str(increment)): any meaningful name should be set as a metadata.
+
+From there, each format requires its own set of functions. 
+
+By convention, all Segments should be given time codes: either '-1.' if no time alignment exists whatsoever or symbolic subdivisions if some form of time alignment exists but the Segment was given none. Segments have a '_split()' function to share their time codes evenly among their children. 
+
+By convention, almost all metadata loaded should be given its own format subdivision. For example Elan's tier types could be loaded as "tier.setMeta("type",X,"elan")". Only the metadata you are certain can be shared by all formats should appear in the default 'omni' subdivision. Likewise, there can be layers of metadata, but the metadata structure should be kept as simple as possible. The solution is usually, upon import, to add the whole tag, raw, as a metadata value: the user can then tamper with it without the import itself risking alterations or an obscure structure.
+
+For shared imports, the script should if possible provide what version of the format it is based on, as well as how data is handled, metadata in particular. 
