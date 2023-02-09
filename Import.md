@@ -6,6 +6,10 @@ The available imports are (08.23.2022):
 
 * [fromPangloss](https://github.com/DoReCo/corflow/wiki/fromPangloss) [wip]
 
+* [fromTranscriber](https://github.com/DoReCo/corflow/wiki/fromTranscriber) [wip]
+
+* [fromExmaralda](https://github.com/DoReCo/corflow/wiki/fromExmaralda) [wip]
+
 An import script for Corflow is named 'fromX.py' where X is the format, generally name of the format's tool or source. 
 
 Import scripts within the package are universal: what actual data is in the file is unknown. As such, 'fromCSV' or 'fromXML' are impossible. But nothing prevents a user from building a specific import script for their own project. Section (1) will explain how to use imports while section (2) will explain how import scripts are built, to help users read them and/or build their own.
@@ -25,7 +29,7 @@ from corflow.fromElan import fromElan as fE
 trans = fE(path,encoding="utf-8")
 print(fE.__doc__)
 ```
-One common additional argument is 'encoding', in case the file to import has a different encoding. By default, Corflow assumes 'utf-8'. All arguments should be specified in the function's docstring. Likewise, the output should always be a Transcription instance. Only the path argument is mandatory, all others should have default values.
+One common additional argument is 'encoding', in case the file to import has a different encoding. By default, Corflow assumes 'utf-8'. All arguments should be specified in the function's docstring. Likewise, the output should always be a Transcription instance (or a list of Transcriptions if 'path' is a directory). Only the path argument is mandatory, all others should have default values.
 
 A default import function 'fromX' also exists. This function will try and guess the right import script based on the file's extension:
 ```
