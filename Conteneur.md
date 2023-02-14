@@ -1,5 +1,9 @@
 The 'Conteneur' class of the Corflow package is a base class not meant to be used by itself, but from which are derived all the actual classes instanced for corflow's use. It contains a flurry of methods on which sub-classes rely.
 
+1. [Properties](#prop)
+
+2. [Methods](#met)
+
 # 1. Properties <a name="prop"></a>
 
 **1.1. name** <a name="prop_name"></a>
