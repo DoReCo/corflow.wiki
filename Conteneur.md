@@ -17,19 +17,19 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 trans.metadata['omni']['name'] = trans.name = trans_name
 ```
 
-**1.2. start/end** <a name="prop_time"></a>
+## 1.2. start/end <a name="prop_time"></a>
 
 (float) The object's start and end time: temporal boundaries to align it to an audio/video recording. If no time code is available, by convention it is defaulted to -1. (as the alignment can't be lower than 0.).
 
-**1.3. content** <a name="prop_cont"></a>
+## 1.3. content <a name="prop_cont"></a>
 
 (string) The object's content: the text aligned to the audio/video recording. This should only be relevant for [segments](https://github.com/DoReCo/corflow/wiki/Segment).
 
-**1.4. elem** <a name="prop_el"></a>
+## 1.4. elem <a name="prop_el"></a>
 
 (list<object>) A list of objects: the segments of a [tier](https://github.com/DoReCo/corflow/wiki/Tier), the tiers of a [transcription](https://github.com/DoReCo/corflow/wiki/Transcription), etc. Segments are expected to be temporally ordered (by start/end properties). Due to 'd_elem', elements should not be added, moved or removed directly.
 
-**1.5. d_elem** <a name="prop_del"></a>
+## 1.5. d_elem <a name="prop_del"></a>
 
 (dict<object:list<integer,objects>>) A dictionary containing for each object in 'elem' its position in 'elem' (integer), its parent object (object) and its children (objects). This is a technical property that should not be called directly. Due to this property, removing elements can take time: when removing many elements, it might be faster to make an empty copy and fill it with all the elements to be kept:
 ```
@@ -42,11 +42,11 @@ self.elem = cop.elem; self.d_elem = cop.d_elem # overwrite
 ```
 Rather than remove all elements above '100.', for example, it might be faster to add all elements under that threshold.
 
-**1.6. struct** <a name="prop_struct"></a>
+## 1.6. struct <a name="prop_struct"></a>
 
 (object) The object's container, if that object is an element of another object, appearing in that other object's 'elem' list. If no such object exists, 'struct' == None.
 
-**1.7. metadata** <a name="prop_meta"></a>
+## 1.7. metadata <a name="prop_meta"></a>
 
 (dict<str:dict<str:list<str>>>) The object's metadata: a dictionary containing any information beyond time-aligned text. 
 
@@ -56,7 +56,7 @@ Due to the complexity of handling metadata, that dictionary is subdivided into a
 
 Note that some technical functions will be ignored here.
 
-**2.1. __bool__** <a name="met_bool"></a>
+## 2.1. __bool__ <a name="met_bool"></a>
 
 Arguments: None
 
@@ -64,7 +64,7 @@ Returns:
 
 * (boolean) Checks whether the object has elements in 'elem', /!\ not whether the object exists.
 
-**2.2. __len__** <a name="met_len"></a>
+## 2.2. __len__ <a name="met_len"></a>
 
 Arguments: None
 
@@ -72,7 +72,7 @@ Returns:
 
 * (integer) Returns the length of the 'elem' list.
 
-**2.3. __iter__** <a name="met_iter1"></a>
+## 2.3. __iter__ <a name="met_iter1"></a>
 
 Arguments: None
 
@@ -80,7 +80,7 @@ Returns:
 
 * (generator) Iterates over each element of 'elem'.
 
-**2.4. iter** <a name="met_iter2"></a>
+## 2.4. iter <a name="met_iter2"></a>
 
 Arguments: None
 
@@ -88,7 +88,7 @@ Returns:
 
 * (generator) Like '__iter__' but returns a tuple <element's name, element's index, element>.
 
-**2.5. _decimal** <a name="met_decimal"></a>
+## 2.5. _decimal <a name="met_decimal"></a>
 
 Arguments: 
 
@@ -99,7 +99,7 @@ Returns:
 
 * (float) Converts the float to a string, then the string to a float to limit its number of decimals.
 
-**2.6. _split** <a name="met_split"></a>
+## 2.6. _split <a name="met_split"></a>
 
 Arguments:
 
@@ -117,7 +117,7 @@ l_el[1].start # 5.0
 ```
 Note: calls '_decimal' if 'dec' >= 0.
 
-**2.7. meta** <a name="met_meta"></a>
+## 2.7. meta <a name="met_meta"></a>
 
 Arguments: 
 
@@ -134,7 +134,7 @@ Note: since multiple metadata can share the same name (for example a list of lan
 
 Note: another method 'getMeta' does exactly the same thing.
 
-**2.8. checkMeta** <a name="met_chmeta"></a>
+## 2.8. checkMeta <a name="met_chmeta"></a>
 
 Arguments: 
 
@@ -151,6 +151,6 @@ Note: if no 'val' is provided, only the existence of 'div' and 'key' are checked
 
 Note: if no 'struct' is provided, it defaults to None, which means 'self'.
 
-**2.9. setMeta** <a name="met_setmeta"></a>
+## 2.9. setMeta <a name="met_setmeta"></a>
 
 EN_CHANTIER
