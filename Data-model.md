@@ -49,7 +49,7 @@ for seg2 in tier2:        # parent the segments
     seg2.setParent(seg1)
 
 tier1.setChildTime()      # attribute time codes to child segments
-#tier2.timeParent(tier1)  # alternative to lines 1-5
+#tier2.timeParent(tier1)  # alternative to lines 2-5
 ```
 Say you have two tiers with 'tier1' being a set of words and 'tier2' being their syntactic categories (Part-of-Speech): we'll want for 'tier1' to be the _parent_ of 'tier2', conversely 'tier2' to be the _child_ of 'tier1': this creates the expectation that sub-elements (here Segments) will also be parented, hence the _for_ loop so that each 'seg2' gets parented to a 'seg1'. A method specific to Tiers is 'timeParent()' to parent the tier and its segments, assuming time codes are already in place.
 
