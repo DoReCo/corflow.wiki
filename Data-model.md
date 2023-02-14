@@ -25,10 +25,12 @@ Transcription
         0.0-1.2 "this is a segment"
         1.2-1.6 "and"
         1.6-3.1 "this is another one"
+        ...
     Tier_1
         0.0-1.2 "first-clause"
         1.2-1.6 "connector"
         1.6-3.1 "second-clause"
+        ...
 ```
 A corpus is a list of Transcriptions; a Transcription a list of Tiers; a Tier a list of Segments. They all derive from the base class 'Conteneur' (from the French _container_). 
 
