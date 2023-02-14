@@ -10,7 +10,7 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 * [name](#prop_name) - [start/end](#prop_time) - [content](#prop_cont) - [elem](#prop_el) - [d_elem](#prop_del) - [struct](#prop_struct) - [metadata](#prop_meta)
 
-**1.1. name** <a name="prop_name"></a>
+## 1.1. name <a name="prop_name"></a>
 
 (string) The object's name. This is a technical information, easily overwritten (for [segments](https://github.com/DoReCo/corflow/wiki/Segment) especially), that shouldn't be considered as significant metadata: if a name is considered as metadata, it should be added to the 'metadata' dictionary. 
 ```
