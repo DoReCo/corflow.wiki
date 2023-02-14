@@ -56,11 +56,11 @@ Due to the complexity of handling metadata, that dictionary is subdivided into a
 
 # 2. Methods <a name="met"></a>
 
-* [__bool__](#met_bool) - [__len__](#met_len) - [__iter__](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
+* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
 
 Note that this is not an exhaustive list. Functions preceded by "_" are technical, for internal use, and not meant to be called by users.
 
-## 2.1. __bool__ <a name="met_bool"></a>
+## 2.1. \_\_bool\_\_ <a name="met_bool"></a>
 
 Arguments: None
 
@@ -68,7 +68,7 @@ Returns:
 
 * (boolean) Checks whether the object has elements in 'elem', /!\ not whether the object exists.
 
-## 2.2. __len__ <a name="met_len"></a>
+## 2.2. \_\_len\_\_ <a name="met_len"></a>
 
 Arguments: None
 
@@ -76,7 +76,7 @@ Returns:
 
 * (integer) Returns the length of the 'elem' list.
 
-## 2.3. __iter__ <a name="met_iter1"></a>
+## 2.3. \_\_iter\_\_ <a name="met_iter1"></a>
 
 Arguments: None
 
@@ -90,7 +90,7 @@ Arguments: None
 
 Returns: 
 
-* (generator) Like '__iter__' but returns a tuple <element's name, element's index, element>.
+* (generator) Like '\_\_iter\_\_' but returns a tuple <element's name, element's index, element>.
 
 ## 2.5. _decimal <a name="met_decimal"></a>
 
