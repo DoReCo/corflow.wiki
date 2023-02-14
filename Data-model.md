@@ -14,12 +14,22 @@ We'll talk here more generally about how the information is structured (Section 
 
 # 1. Structure <a name="struct"></a>
 
-Oral corpus linguistics requires time-aligned text: the transcription of recordings with each transcribed part matching a span of sound. This means that the minimal unit, called here a 'Segment', is a chain of characters (string) with two time codes (float). 
+Oral corpus linguistics requires time-aligned text: the transcription of recordings with each transcribed part matching a span of sound. This means that the minimal unit, called here a '[Segment](https://github.com/DoReCo/corflow/wiki/Segment)', is a chain of characters (string) with two time codes (float). 
 
-A list of such Segments can transcribe a whole recording, but if there are more than one speaker, or if annotations are added, etc., more layers of Segments will be needed. Each such layer is a 'Tier', with each tier having its own set of Segments. The set of Tiers in turn will constitute a 'Transcription' (a technical term, since it can also contain annotations, etc.). Finally, a set of Transcriptions will constitute a 'Corpus' (again, a purely technical term). 
+A list of such Segments can transcribe a whole recording, but if there are more than one speaker, or if annotations are added, etc., more layers of Segments will be needed. Each such layer is a '[Tier](https://github.com/DoReCo/corflow/wiki/Tier)', with each tier having its own set of Segments. The set of Tiers in turn will constitute a 'Transcription' (a technical term, since it can also contain annotations, etc.). Finally, a set of Transcriptions will constitute a 'Corpus' (again, a purely technical term). 
 
 Corpus > Transcription > Tier > Segment
-
+```
+Transcription
+    Tier_0
+        0.0-1.2 "this is a segment"
+        1.2-1.6 "and"
+        1.6-3.1 "this is another one"
+    Tier_1
+        0.0-1.2 "first-clause"
+        1.2-1.6 "connector"
+        1.6-3.1 "second-clause"
+```
 A corpus is a list of Transcriptions; a Transcription a list of Tiers; a Tier a list of Segments. They all derive from the base class 'Conteneur' (from the French _container_). 
 
 # 2. Data <a name="data"></a>
