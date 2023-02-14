@@ -6,7 +6,7 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 2. [Methods](#met)
 
-* [__bool__](#met_bool) - [__len__](#met_len) - [__iter__](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
+* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
 
 # 1. Properties <a name="prop"></a>
 
