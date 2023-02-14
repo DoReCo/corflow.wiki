@@ -49,3 +49,59 @@ Rather than remove all elements above '100.', for example, it might be faster to
 Due to the complexity of handling metadata, that dictionary is subdivided into a dictionary of dictionaries: the first set of keys gives the subdivision. By convention 'omni' is shared by all formats, 'tech' is reserved for operations internal to the Corflow package and 'speakers' is a special set of metadata for the speakers that requires yet one more layer of dictionaries (one for each speaker).
 
 By convention the metadata itself should be a single layer of 'key:value', both of type 'string'. Format-specific subdivisions can be more complex but, ideally and especially for import functions, it should be as predictable as possible and therefore try to remain that simple.
+
+# 2. Methods <a name="met"></a>
+
+Note that some technical functions will be ignored here.
+
+**2.1. __bool__** <a name="met_bool"></a>
+
+Arguments: None
+
+Returns: (boolean) Checks whether the object has elements in 'elem', /!\ not whether the object exists.
+
+**2.2. __len__** <a name="met_len"></a>
+
+Arguments: None
+
+Returns: (integer) Returns the length of the 'elem' list.
+
+**2.3. __iter__** <a name="met_iter1"></a>
+
+Arguments: None
+
+Returns: (generator) Iterates over each element of 'elem'.
+
+**2.4. iter** <a name="met_iter2"></a>
+
+Arguments: None
+
+Returns (generator) Like '__iter__' but returns a tuple <element's name, element's index, element>.
+
+**2.5. _decimal** <a name="met_decimal"></a>
+
+Arguments: 
+
+* num:    (float) a number
+
+* dec:    (integer) the number of decimals
+
+Returns: (float) Converts the float to a string, then the string to a float to limit its number of decimals.
+
+**2.6. _split** <a name="met_split"></a>
+
+Arguments:
+
+* l_el:    (list<object>) a list of elements
+
+* pel:     (object/tuple<float>) overloaded, an object or a pair of floats
+
+* dec:     (integer) default '4', number of decimals
+
+Returns: (None) distributes pel's time codes proportionally among each element of 'l_el'.
+```
+l_el,pel = [seg1,seg2,seg3,seg4],(4.,8.)
+self._split(l_el,pel)
+l_el[1].start # 5.0
+```
+Note: calls '_decimal' if 'dec' >= 0.
