@@ -2,6 +2,8 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 1. [Properties](#prop)
 
+[name](#prop_name) - [start/end](#prop_time) - [content](#prop_cont) - [elem](#prop_el) - [d_elem](#prop_del) - [metadata](#prop_meta)
+
 2. [Methods](#met)
 
 # 1. Properties <a name="prop"></a>
