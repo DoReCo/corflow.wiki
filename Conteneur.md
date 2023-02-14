@@ -40,7 +40,7 @@ self.elem = cop.elem; self.d_elem = cop.d_elem # overwrite
 ```
 Rather than remove all elements above '100.', for example, it might be faster to add all elements under that threshold.
 
-**1.6. struct** <a name="prop_struct"</a>
+**1.6. struct** <a name="prop_struct"></a>
 
 (object) The object's container, if that object is an element of another object, appearing in that other object's 'elem' list. If no such object exists, 'struct' == None.
 
