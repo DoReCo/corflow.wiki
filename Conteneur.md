@@ -153,3 +153,4 @@ Note: if no 'struct' is provided, it defaults to None, which means 'self'.
 
 **2.9. setMeta** <a name="met_setmeta"></a>
 
+EN_CHANTIER
