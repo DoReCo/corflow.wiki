@@ -48,9 +48,9 @@ Rather than remove all elements above '100.', for example, it might be faster to
 
 **1.7. metadata** <a name="prop_meta"></a>
 
-(dict<str:dict<str:str>>) The object's metadata: a dictionary containing any information beyond time-aligned text. 
+(dict<str:dict<str:list<str>>>) The object's metadata: a dictionary containing any information beyond time-aligned text. 
 
-Due to the complexity of handling metadata, that dictionary is subdivided into a dictionary of dictionaries: the first set of keys gives the subdivision. By convention 'omni' is shared by all formats, 'tech' is reserved for operations internal to the Corflow package and 'speakers' is a special set of metadata for the speakers that requires yet one more layer of dictionaries (one for each speaker). By convention the metadata itself should be a single layer of 'key:value', both of type 'string'. Format-specific subdivisions can be more complex but, ideally and especially for import functions, it should be as predictable as possible and therefore try to remain that simple.
+Due to the complexity of handling metadata, that dictionary is subdivided into a dictionary of dictionaries: the first set of keys gives the subdivision. By convention 'omni' is shared by all formats, 'tech' is reserved for operations internal to the Corflow package and 'speakers' is a special set of metadata for the speakers that requires yet one more layer of dictionaries (one for each speaker). Within a subdivision, each metadata has a key/name and a number of values stored in a list: str:list<str>. Usually only the first value matters. Format-specific subdivisions can differ from this convention but should if possible follow it.
 
 # 2. Methods <a name="met"></a>
 
@@ -60,50 +60,96 @@ Note that some technical functions will be ignored here.
 
 Arguments: None
 
-Returns: (boolean) Checks whether the object has elements in 'elem', /!\ not whether the object exists.
+Returns: 
+
+* (boolean) Checks whether the object has elements in 'elem', /!\ not whether the object exists.
 
 **2.2. __len__** <a name="met_len"></a>
 
 Arguments: None
 
-Returns: (integer) Returns the length of the 'elem' list.
+Returns: 
+
+* (integer) Returns the length of the 'elem' list.
 
 **2.3. __iter__** <a name="met_iter1"></a>
 
 Arguments: None
 
-Returns: (generator) Iterates over each element of 'elem'.
+Returns: 
+
+* (generator) Iterates over each element of 'elem'.
 
 **2.4. iter** <a name="met_iter2"></a>
 
 Arguments: None
 
-Returns (generator) Like '__iter__' but returns a tuple <element's name, element's index, element>.
+Returns: 
+
+* (generator) Like '__iter__' but returns a tuple <element's name, element's index, element>.
 
 **2.5. _decimal** <a name="met_decimal"></a>
 
 Arguments: 
 
 * num:    (float) a number
-
 * dec:    (integer) the number of decimals
 
-Returns: (float) Converts the float to a string, then the string to a float to limit its number of decimals.
+Returns: 
+
+* (float) Converts the float to a string, then the string to a float to limit its number of decimals.
 
 **2.6. _split** <a name="met_split"></a>
 
 Arguments:
 
 * l_el:    (list<object>) a list of elements
-
 * pel:     (object/tuple<float>) overloaded, an object or a pair of floats
-
 * dec:     (integer) default '4', number of decimals
 
-Returns: (None) distributes pel's time codes proportionally among each element of 'l_el'.
+Returns: 
+
+* (None) distributes pel's time codes proportionally among each element of 'l_el'.
 ```
 l_el,pel = [seg1,seg2,seg3,seg4],(4.,8.)
 self._split(l_el,pel)
 l_el[1].start # 5.0
 ```
 Note: calls '_decimal' if 'dec' >= 0.
+
+**2.7. meta** <a name="met_meta"></a>
+
+Arguments: 
+
+* key:      (string) The metadata's key/name
+* div:      (string) The metadata subdivision (default "omni")
+* ch_list   (boolean) Whether to return all values (default 'False')
+* empty     (?) Default value to return (default string "")
+
+Returns:
+
+* (string) Returns the value(s) of the metadata.
+
+Note: since multiple metadata can share the same name (for example a list of languages or of audio files), metadata values are stored in a list. By default only the first value is retrieved but 'ch_list' lets the user get all values. 'Empty' is returned if no value was found; if 'ch_list' is true, then that default value is added to the list wherever a value is False (like an empty string).
+
+Note: another method 'getMeta' does exactly the same thing.
+
+**2.8. checkMeta** <a name="met_chmeta"></a>
+
+Arguments: 
+
+* key:      (str) The metadata's key/name
+* val:      (str) A value to verify (default "")
+* div:      (str) The metadata subdivision (default "omni")
+* struct:   (object) The object whose metadata should be checked (default None)
+
+Returns:
+
+* (boolean) Whether the metadata exists.
+
+Note: if no 'val' is provided, only the existence of 'div' and 'key' are checked; otherwise 'val' must be in the list of values for that key.
+
+Note: if no 'struct' is provided, it defaults to None, which means 'self'.
+
+**2.9. setMeta** <a name="met_setmeta"></a>
+
