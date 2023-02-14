@@ -21,12 +21,12 @@ A list of such Segments can transcribe a whole recording, but if there are more 
 Corpus > Transcription > Tier > Segment
 ```
 Transcription
-    Tier_0
+    Tier1
         0.0-1.2 "this is a segment"
         1.2-1.6 "and"
         1.6-3.1 "this is another one"
         ...
-    Tier_1
+    Tier2
         0.0-1.2 "first-clause"
         1.2-1.6 "connector"
         1.6-3.1 "second-clause"
@@ -40,17 +40,18 @@ The base class 'Conteneur' has three properties: 'start' (float), 'end' (float) 
 
 'Conteneur' also has an 'elem' (list) property meant to store a set of elements: Tiers for a Transcription, Segments for a Tier, etc. 'elem' should be irrelevant to Segments. The index a given element occupies in that list is stored separately, in the 'd_elem' (dictionary) property explained below.
 
-Due to earlier versions, that data has a hard-coded structure called here 'parenting'. It is essentially a relation between Tiers, where one subordinates another.
+Due to earlier versions, that data has a hard-coded structure called here 'parenting'. It is essentially a relation between Tiers, where one subordinates another: typically annotations subordinated to their transcription, etc.
 ```
 tier1,tier2 = trans.elem[0],trans.elem[1]
-tier2.setParent(tier1)
-for seg2 in tier2:
+tier2.setParent(tier1)    # parent the tiers
+for seg2 in tier2:        # parent the segments
     seg1 = trans.getTime(seg2.start,tier1)
     seg2.setParent(seg1)
 
-tier1.setChildTime()
+tier1.setChildTime()      # attribute time codes to child segments
+#tier2.timeParent(tier1)  # alternative to lines 1-5
 ```
-Say you have two tiers with 'tier1' being a set of words and 'tier2' being their syntactic categories (Part-of-Speech): we'll want for 'tier1' to be the _parent_ of 'tier2', conversely 'tier2' to be the _child_ of 'tier1'. In turn, this creates the expectation that sub-elements (here Segments) will also be parented, hence the _for_ loop so that each 'seg2' gets parented to a 'seg1'. (Note that each parenting is done separately, as no safe method can exist.)
+Say you have two tiers with 'tier1' being a set of words and 'tier2' being their syntactic categories (Part-of-Speech): we'll want for 'tier1' to be the _parent_ of 'tier2', conversely 'tier2' to be the _child_ of 'tier1': this creates the expectation that sub-elements (here Segments) will also be parented, hence the _for_ loop so that each 'seg2' gets parented to a 'seg1'. A method specific to Tiers is 'timeParent()' to parent the tier and its segments, assuming time codes are already in place.
 
 All of this is only relevant for specific formats, but quite a few methods exist about it. For example, 'setChildTime()' will derive time codes for all child elements based on the parent one. 
 
