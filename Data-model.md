@@ -64,9 +64,9 @@ An element can only have one parent but can have as many children as it wants. I
 Note that 'Conteneur' has another property called 'struct'. Take every Segment 'seg1' in 'tier1', that is every element of 'tier1.elem': each of those Segments has 'tier1' stored in 'seg1.struct'. This is for easy navigation throughout the Corflow structure, so a user can access the Tier from a Segment, etc. 
 ```
 Conteneur
+    .name
     .start .end .content
-    .elem .d_elem
-    .struct
+    .elem .d_elem .struct
     .metadata
 ```
 
