@@ -6,6 +6,8 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 2. [Methods](#met)
 
+* [__bool__](#met_bool) - [__len__](#met_len) - [__iter__](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
+
 # 1. Properties <a name="prop"></a>
 
 * [name](#prop_name) - [start/end](#prop_time) - [content](#prop_cont) - [elem](#prop_el) - [d_elem](#prop_del) - [struct](#prop_struct) - [metadata](#prop_meta)
@@ -54,7 +56,9 @@ Due to the complexity of handling metadata, that dictionary is subdivided into a
 
 # 2. Methods <a name="met"></a>
 
-Note that some technical functions will be ignored here.
+* [__bool__](#met_bool) - [__len__](#met_len) - [__iter__](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
+
+Note that this is not an exhaustive list. Functions preceded by "_" are technical, for internal use, and not meant to be called by users.
 
 ## 2.1. __bool__ <a name="met_bool"></a>
 
@@ -153,4 +157,19 @@ Note: if no 'struct' is provided, it defaults to None, which means 'self'.
 
 ## 2.9. setMeta <a name="met_setmeta"></a>
 
-EN_CHANTIER
+Arguments: 
+
+* key:    (str) The metadata's key/name
+* val:    (str) The metadata's value
+* div:    (str) The subdivision to use (default "omni")
+* i:      (integer) The value's index (default 0)
+
+Returns: (None) Adds the metadata to 'metadata', in the given subdivision.
+```
+trans.setMeta("version","1.4.32","tech")
+trans.meta("version","tech") # 1.4.32
+trans.metadata['tech']['version'][0] # same
+```
+Note: If subdivision/key doesn't exist, it creates it. If values are already there by default it prepends (index 0), so that the newest value is always accessed by 'meta()'.
+
+WORK_IN_PROGRESS
