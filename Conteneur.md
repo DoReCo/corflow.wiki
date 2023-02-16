@@ -6,19 +6,19 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 2. [Methods](#met)
 
-**a. technicals**
+2.a. technicals
 
 * [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split)
 
-**b. metadata**
+2.b. metadata
 
 [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta)
 
-**c. speakers**
+2.c. speakers
 
 [getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk)
 
-**d. parenting**
+2.d. parenting
 
 [index](#met_index) - [parent](#met_parent)
 
