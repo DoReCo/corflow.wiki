@@ -12,7 +12,7 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 * 2.d. parenting: [index](#met_index) - [parent](#met_parent)
 
 # 1. Properties <a name="prop"></a>
-* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta) - [getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk) - [index](#met_index) - [parent](#met_parent)
+* [name](#prop_name) - [start/end](#prop_time) - [content](#prop_cont) - [elem](#prop_el) - [d_elem](#prop_del) - [struct](#prop_struct) - [metadata](#prop_meta)
 
 ## 1.1. name <a name="prop_name"></a>
 
@@ -57,8 +57,7 @@ Rather than remove all elements above '100.', for example, it might be faster to
 Due to the complexity of handling metadata, that dictionary is subdivided into a dictionary of dictionaries: the first set of keys gives the subdivision. By convention 'omni' is shared by all formats, 'tech' is reserved for operations internal to the Corflow package and 'speakers' is a special set of metadata for the speakers that requires yet one more layer of dictionaries (one for each speaker). Within a subdivision, each metadata has a key/name and a number of values stored in a list: str:list<str>. Usually only the first value matters. Format-specific subdivisions can differ from this convention but should if possible follow it.
 
 # 2. Methods <a name="met"></a>
-
-* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
+* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta) - [getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk) - [index](#met_index) - [parent](#met_parent)
 
 Note that this is not an exhaustive list. Functions preceded by "_" are technical, for internal use, and not meant to be called by users.
 
