@@ -6,11 +6,24 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 2. [Methods](#met)
 
-* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta)
+**a. technicals**
+
+* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split)
+
+**b. metadata**
+
+[meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta)
+
+**c. speakers**
+
+[getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk)
+
+**d. parenting**
+
+[index](#met_index) - [parent](#met_parent)
 
 # 1. Properties <a name="prop"></a>
-
-* [name](#prop_name) - [start/end](#prop_time) - [content](#prop_cont) - [elem](#prop_el) - [d_elem](#prop_del) - [struct](#prop_struct) - [metadata](#prop_meta)
+* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta) - [getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk) - [index](#met_index) - [parent](#met_parent)
 
 ## 1.1. name <a name="prop_name"></a>
 
@@ -171,5 +184,100 @@ trans.meta("version","tech") # 1.4.32
 trans.metadata['tech']['version'][0] # same
 ```
 Note: If subdivision/key doesn't exist, it creates it. If values are already there by default it prepends (index 0), so that the newest value is always accessed by 'meta()'.
+
+## 2.10. getMetaGroup (deprecated) <a name="met_metagroup"></a>
+
+Arguments:
+
+* group:    (string) A key identifier for the metadata group, within a subdivision (default "spk")
+* div:      (string) The metadata's subdivision (default "omni")
+* sym:      (string) A symbol to separate the 'group' from the rest of the key (default "_")
+
+Returns:    (dictionary) Part of a subdivision by dividing a key into 'group-sym-key".
+
+Note: This was an attempt at solving the 'speaker' metadata, but was eventually abandoned.
+
+## 2.11. iterMeta <a name="met_itermeta"></a>
+
+Arguments:
+
+* div:     (str) The metadata's subdivision (default "omni")
+* ch_list  (boolean) Whether to return a list or the first value (default False)
+
+Returns:   (generator) Iterates over all metadata of all or a given subdivision.
+
+## 2.12. getSpk <a name="met_getspk"></a>
+
+Arguments:
+
+* div:     (string) The metadata's subdivision (default "speakers")
+* key:     (string) The tier metadata's key (default "speaker")
+* el:      (string) The metadata's key for tier objects values (default "tiers")
+
+Returns: (dictionary) All speakers' metadata, with the speaker's name as key and their metadata as a dictionary for value; that metadata includes all tiers associated to that speaker in the 'el' (see arguments) key. 
+
+Note: There is not yet a method to retrieve a single speaker. 
+
+Note: If 'key' is provided, the method will update the dict' of speakers according to tier metadata. Otherwise it will update the 'el' key's values according to tier metadata. Either way it tries to maintain coherence between the speakers and the tier metadata.
+
+## 2.13. addSpk <a name="met_addspk"></a>
+
+Arguments:
+
+* spk      (string) The speaker's name/key
+* d_vals   (dictionary) That speaker's metadata to be added (default {})
+* div:     (string) The metadata's subdivision (default "speakers")
+* key:     (string) The tier metadata's key (default "speaker")
+* el:      (string) The metadata's key for tier objects values (default "tiers")
+
+Returns:   (dictionary) That speaker's metadata.
+
+Note: It will add 'spk' as a key in the metadata's 'div' subdivision. If 'd_vals' is empty, it will at least add 'name' as key with 'spk' as the value.
+
+Note: The method also checks tier metadata and will attribute tiers to that speaker accordingly.
+
+## 2.14. setSpk <a name="met_setspk"></a>
+
+Arguments:
+
+* spk:     (string) The speaker's name/key
+* k:       (string) The metadata's key
+* v:       (string) The metadata's value
+* div:     (string) The metadata's subdivision (default "speakers")
+* key:     (string) The tier metadata's key (default "speaker")
+* el:      (string) The metadata's key for tier objects values (default "tiers")
+
+Returns:   (dictionary) That speaker's metadata.
+
+Note: Adds the key-value pair to that speaker's metadata by calling 'addSpk()'.
+
+## 2.15. remSpk <a name="met_remspk"></a>
+
+Arguments:
+
+* spk:     (string) The speaker's name/key
+* div:     (string) The metadata's subdivision (default "speakers")
+* key:     (string) The tier metadata's key (default "speaker")
+* el:      (string) The metadata's key for tier objects values (default "tiers")
+
+Returns:   (None) Removes a speaker from the metadata's subdivision.
+
+## 2.16. index <a name="met_index"></a>
+
+Arguments: None
+
+Returns: (integer) The object's index in the 'elem' list of the object containing it. Returns -1 if no index exists.
+
+Note: Checks whether the retrieved index is valid. Updates that index in 'd_elem' if need be.
+
+## 2.17. parent <a name="met_parent"></a>
+
+Arguments: 
+
+* det:     (boolean) Whether to return (if True) a full reference (name,index,object) or (if False) just the object (default False)
+
+Returns:   (object) That object's parent.
+
+Note: The parent isn't the object that contains it but another object it is assumed subordinated to, like an annotation to a token.
 
 WORK_IN_PROGRESS
