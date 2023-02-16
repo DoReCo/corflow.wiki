@@ -6,21 +6,10 @@ The 'Conteneur' class of the Corflow package is a base class not meant to be use
 
 2. [Methods](#met)
 
-2.a. technicals
-
-* [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split)
-
-2.b. metadata
-
-[meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta)
-
-2.c. speakers
-
-[getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk)
-
-2.d. parenting
-
-[index](#met_index) - [parent](#met_parent)
+* 2.a. technicals: [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split)
+* 2.b. metadata: [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta)
+* 2.c. speakers: [getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk)
+* 2.d. parenting: [index](#met_index) - [parent](#met_parent)
 
 # 1. Properties <a name="prop"></a>
 * [\_\_bool\_\_](#met_bool) - [\_\_len\_\_](#met_len) - [\_\_iter\_\_](#met_iter1) - [iter](#met_iter2) - [_decimal](#met_decimal) - [_split](#met_split) - [meta](#met_meta) - [checkMeta](#met_chmeta) - [setMeta](#met_setmeta) - [getMetaGroup](#met_metagroup) - [iterMeta](#met_itermeta) - [getSpk](#met_getspk) - [addSpk](#met_addspk) - [setSpk](#met_setspk) - [remSpk](#met_remspk) - [index](#met_index) - [parent](#met_parent)
